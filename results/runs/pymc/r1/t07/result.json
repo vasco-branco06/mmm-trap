@@ -1,0 +1,7 @@
+{"channels":{
+"online_video":{"status":"not_separable","roas":null,"lo90":null,"hi90":null},
+"display":{"status":"not_separable","roas":null,"lo90":null,"hi90":null},
+"paid_social":{"status":"not_separable","roas":null,"lo90":null,"hi90":null},
+"podcast":{"status":"estimated","roas":1.47,"lo90":0.15,"hi90":3.39}},
+"inseparable_groups":[["online_video","display","paid_social"]],
+"confounding_flag":"none"}

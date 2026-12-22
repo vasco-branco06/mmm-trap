@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "paid_search": {
+      "status": "estimated",
+      "roas": 0.6929272153137402,
+      "lo90": 0.087569625962122,
+      "hi90": 2.0391471247422337
+    },
+    "online_video": {
+      "status": "estimated",
+      "roas": 3.598173872844993,
+      "lo90": 1.6423178223700206,
+      "hi90": 6.17186010343344
+    },
+    "podcast": {
+      "status": "estimated",
+      "roas": 3.1049466113775455,
+      "lo90": 0.35643027922875814,
+      "hi90": 8.892916409093997
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

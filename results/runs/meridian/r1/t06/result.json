@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "tv": {
+      "status": "estimated",
+      "roas": 0.2889330875945584,
+      "lo90": 0.07278326778324852,
+      "hi90": 0.6320991482139969
+    },
+    "paid_search": {
+      "status": "estimated",
+      "roas": 1.1797753033401912,
+      "lo90": 0.25094427755603277,
+      "hi90": 2.2279555826890256
+    },
+    "affiliates": {
+      "status": "estimated",
+      "roas": 3.407494361031604,
+      "lo90": 1.5367020325854275,
+      "hi90": 5.622630077314895
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

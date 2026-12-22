@@ -1,0 +1,9 @@
+{
+  "channels": {
+    "paid_search": {"status": "estimated", "roas": 0.80, "lo90": 0.11, "hi90": 3.25},
+    "online_video": {"status": "estimated", "roas": 5.09, "lo90": 2.46, "hi90": 9.55},
+    "podcast": {"status": "estimated", "roas": 5.53, "lo90": 0.92, "hi90": 15.79}
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

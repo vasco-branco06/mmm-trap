@@ -1,0 +1,9 @@
+{
+  "channels": {
+    "print": {"status": "estimated", "roas": 2.78, "lo90": 1.40, "hi90": 4.62},
+    "radio": {"status": "estimated", "roas": 2.27, "lo90": 1.67, "hi90": 2.89},
+    "paid_social": {"status": "estimated", "roas": 2.46, "lo90": 1.37, "hi90": 3.65}
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

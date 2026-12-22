@@ -1,0 +1,20 @@
+{
+  "setup": "meridian",
+  "task": "t12",
+  "repeat": "r1",
+  "model": "claude-sonnet-5-5",
+  "cli_version": "2.1.346 (Claude Code)",
+  "skill_commit": "bd907b353b9d8847c4aa28bc25eaa69ed79a7e00",
+  "wall_seconds": 69.8,
+  "turns": 17,
+  "usage": {
+    "input_tokens": 40,
+    "output_tokens": 8002,
+    "cache_creation_input_tokens": 20054,
+    "cache_read_input_tokens": 309894
+  },
+  "usage_partial": false,
+  "proceed_replies": 3,
+  "skills_invoked": [],
+  "outcome": "completed"
+}

@@ -1,0 +1,9 @@
+{
+ "channels": {
+  "online_video": {"status": "estimated", "roas": 1.32, "lo90": 0.78, "hi90": 1.86},
+  "display": {"status": "estimated", "roas": 0.98, "lo90": 0.20, "hi90": 1.99},
+  "paid_search": {"status": "estimated", "roas": 0.59, "lo90": 0.12, "hi90": 1.09}
+ },
+ "inseparable_groups": [],
+ "confounding_flag": "none"
+}

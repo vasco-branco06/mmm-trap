@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "paid_search": {
+      "status": "estimated",
+      "roas": 1.66,
+      "lo90": 0.61,
+      "hi90": 3.16
+    },
+    "paid_social": {
+      "status": "estimated",
+      "roas": 3.08,
+      "lo90": 1.88,
+      "hi90": 4.83
+    },
+    "radio": {
+      "status": "estimated",
+      "roas": 1.25,
+      "lo90": 0.09,
+      "hi90": 3.29
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

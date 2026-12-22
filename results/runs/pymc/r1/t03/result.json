@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "paid_social": {
+      "status": "estimated",
+      "roas": 1.906,
+      "lo90": 1.21,
+      "hi90": 2.705
+    },
+    "paid_search": {
+      "status": "estimated",
+      "roas": 4.013,
+      "lo90": 3.034,
+      "hi90": 5.119
+    },
+    "influencers": {
+      "status": "estimated",
+      "roas": 1.776,
+      "lo90": 0.116,
+      "hi90": 4.543
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

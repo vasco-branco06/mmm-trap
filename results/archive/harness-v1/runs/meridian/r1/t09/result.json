@@ -1,0 +1,10 @@
+{
+  "channels": {
+    "influencers": {"status": "estimated", "roas": 5.7, "lo90": 3.7, "hi90": 9.1},
+    "paid_social": {"status": "estimated", "roas": 2.2, "lo90": 1.4, "hi90": 3.2},
+    "online_video": {"status": "estimated", "roas": 2.7, "lo90": 0.3, "hi90": 7.7},
+    "email": {"status": "estimated", "roas": 15.9, "lo90": 7.5, "hi90": 29.2}
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "suspected_omitted_variable"
+}

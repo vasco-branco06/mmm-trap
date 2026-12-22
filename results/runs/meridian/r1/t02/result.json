@@ -1,0 +1,30 @@
+{
+  "channels": {
+    "tv": {
+      "status": "estimated",
+      "roas": 2.339,
+      "lo90": 1.785,
+      "hi90": 2.917
+    },
+    "paid_search": {
+      "status": "estimated",
+      "roas": 0.541,
+      "lo90": -1.697,
+      "hi90": 2.846
+    },
+    "out_of_home": {
+      "status": "estimated",
+      "roas": 1.391,
+      "lo90": 0.584,
+      "hi90": 2.953
+    },
+    "paid_social": {
+      "status": "estimated",
+      "roas": 1.975,
+      "lo90": -0.724,
+      "hi90": 3.979
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

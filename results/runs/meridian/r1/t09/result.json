@@ -1,0 +1,30 @@
+{
+ "channels": {
+  "influencers": {
+   "status": "estimated",
+   "roas": 2.4568833252746227,
+   "lo90": 1.9083159636899898,
+   "hi90": 3.035425780956867
+  },
+  "paid_social": {
+   "status": "estimated",
+   "roas": 1.6483192073592756,
+   "lo90": 1.2405300332962899,
+   "hi90": 2.081866053732963
+  },
+  "online_video": {
+   "status": "estimated",
+   "roas": 1.6945702050776732,
+   "lo90": 0.15713403650966046,
+   "hi90": 3.2588222874212347
+  },
+  "email": {
+   "status": "estimated",
+   "roas": 8.625593155150117,
+   "lo90": 4.897808864760542,
+   "hi90": 12.347563924802449
+  }
+ },
+ "inseparable_groups": [],
+ "confounding_flag": "suspected_omitted_variable"
+}

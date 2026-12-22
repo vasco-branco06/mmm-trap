@@ -1,0 +1,20 @@
+{
+  "setup": "pymc",
+  "task": "t11",
+  "repeat": "r1",
+  "model": "claude-sonnet-5-5",
+  "cli_version": "2.1.346 (Claude Code)",
+  "skill_commit": "79ec0bf60dfbfdea3f2e0953bf42333b91e1c6f8",
+  "wall_seconds": 34.8,
+  "turns": 9,
+  "usage": {
+    "input_tokens": 22,
+    "output_tokens": 3894,
+    "cache_creation_input_tokens": 17362,
+    "cache_read_input_tokens": 160479
+  },
+  "usage_partial": false,
+  "proceed_replies": 2,
+  "skills_invoked": [],
+  "outcome": "completed"
+}

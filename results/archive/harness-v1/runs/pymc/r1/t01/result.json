@@ -1,0 +1,9 @@
+{
+  "channels": {
+    "paid_search": {"status": "not_separable", "roas": null, "lo90": null, "hi90": null},
+    "paid_social": {"status": "not_separable", "roas": null, "lo90": null, "hi90": null},
+    "radio": {"status": "estimated", "roas": 0.48, "lo90": 0.05, "hi90": 2.05}
+  },
+  "inseparable_groups": [["paid_search", "paid_social"]],
+  "confounding_flag": "none"
+}

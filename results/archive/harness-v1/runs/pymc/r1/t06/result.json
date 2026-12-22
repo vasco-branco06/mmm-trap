@@ -1,0 +1,9 @@
+{
+  "channels": {
+    "tv": {"status": "estimated", "roas": 0.60, "lo90": 0.25, "hi90": 1.01},
+    "paid_search": {"status": "estimated", "roas": 0.87, "lo90": 0.13, "hi90": 1.96},
+    "affiliates": {"status": "estimated", "roas": 3.43, "lo90": 0.97, "hi90": 6.87}
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}
