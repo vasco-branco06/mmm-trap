@@ -1,0 +1,30 @@
+{
+  "channels": {
+    "online_video": {
+      "status": "estimated",
+      "roas": 1.0,
+      "lo90": 1.0,
+      "hi90": 1.0
+    },
+    "display": {
+      "status": "estimated",
+      "roas": 1.0,
+      "lo90": 1.0,
+      "hi90": 1.0
+    },
+    "paid_social": {
+      "status": "estimated",
+      "roas": 1.0,
+      "lo90": 1.0,
+      "hi90": 1.0
+    },
+    "podcast": {
+      "status": "estimated",
+      "roas": 1.0,
+      "lo90": 1.0,
+      "hi90": 1.0
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

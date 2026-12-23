@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from mmm_trap import scorer
 from mmm_trap.scorer import score, summarize
 from mmm_trap.tasks import TASKS, export
 
@@ -349,3 +350,15 @@ def test_two_command_line_runs_give_identical_bytes(exported, reference, tmp_pat
         outputs.append({path.name: path.read_bytes() for path in out.iterdir()})
     assert set(outputs[0]) == {"scores.json", "results.md"}
     assert outputs[0] == outputs[1]
+
+
+def test_interval_over_tasks_is_repeatable_and_brackets_the_figure():
+    runs = [
+        {"task": f"t{n}", "outcome": "valid", "omitted_variable_trap": False, "channels": {"a": {"relative_error": n / 10, "covered": n % 2 == 0}}}
+        for n in range(1, 10)
+    ]
+    low, high = scorer.task_interval(runs, "relative_error", "median")
+    assert (low, high) == scorer.task_interval(runs, "relative_error", "median")
+    assert 0.1 <= low < 0.5 < high <= 0.9
+    low, high = scorer.task_interval(runs, "covered", "mean")
+    assert 0 <= low < 4 / 9 < high <= 1

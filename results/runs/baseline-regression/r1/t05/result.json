@@ -1,0 +1,30 @@
+{
+  "channels": {
+    "tv": {
+      "status": "estimated",
+      "roas": 0.266584,
+      "lo90": -0.046221,
+      "hi90": 0.57939
+    },
+    "radio": {
+      "status": "estimated",
+      "roas": 1.093287,
+      "lo90": 0.308012,
+      "hi90": 1.878561
+    },
+    "print": {
+      "status": "estimated",
+      "roas": -1.368819,
+      "lo90": -2.713752,
+      "hi90": -0.023886
+    },
+    "paid_search": {
+      "status": "estimated",
+      "roas": 2.55062,
+      "lo90": 1.594743,
+      "hi90": 3.506498
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

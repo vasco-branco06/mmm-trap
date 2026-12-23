@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "print": {
+      "status": "estimated",
+      "roas": 2.121833,
+      "lo90": 1.245015,
+      "hi90": 2.99865
+    },
+    "radio": {
+      "status": "estimated",
+      "roas": 1.939397,
+      "lo90": 1.477713,
+      "hi90": 2.401082
+    },
+    "paid_social": {
+      "status": "estimated",
+      "roas": 2.524377,
+      "lo90": 1.711749,
+      "hi90": 3.337006
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

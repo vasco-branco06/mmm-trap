@@ -1,0 +1,30 @@
+{
+  "channels": {
+    "influencers": {
+      "status": "estimated",
+      "roas": 2.064769,
+      "lo90": 1.541617,
+      "hi90": 2.587922
+    },
+    "paid_social": {
+      "status": "estimated",
+      "roas": 1.495913,
+      "lo90": 1.076277,
+      "hi90": 1.915548
+    },
+    "online_video": {
+      "status": "estimated",
+      "roas": 1.958141,
+      "lo90": 0.417914,
+      "hi90": 3.498368
+    },
+    "email": {
+      "status": "estimated",
+      "roas": 10.552652,
+      "lo90": 7.263897,
+      "hi90": 13.841408
+    }
+  },
+  "inseparable_groups": [],
+  "confounding_flag": "none"
+}

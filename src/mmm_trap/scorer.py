@@ -4,6 +4,9 @@ import sys
 from itertools import combinations
 from pathlib import Path
 
+import numpy as np
+
+DRAWS = 10_000
 ESTIMATED = "estimated"
 NOT_SEPARABLE = "not_separable"
 NO_FLAG = "none"
@@ -103,6 +106,45 @@ def summarize(records: list[dict]) -> dict:
     summary["detection"] = _mean([run["flagged"] for run in confounded])
     summary["false_alarm"] = _mean([run["flagged"] for run in clean])
     return summary
+
+
+def task_interval(records: list[dict], field: str, statistic: str) -> tuple[float, float] | None:
+    by_task = {}
+    for run in records:
+        if run["outcome"] == "valid" and not run["omitted_variable_trap"]:
+            by_task.setdefault(run["task"], []).extend(float(c[field]) for c in run["channels"].values())
+    values = [by_task[task] for task in sorted(by_task) if by_task[task]]
+    if not values:
+        return None
+    summarise = np.median if statistic == "median" else np.mean
+    picks = np.random.default_rng(0).integers(0, len(values), size=(DRAWS, len(values)))
+    draws = [summarise(np.concatenate([values[i] for i in row])) for row in picks]
+    low, high = np.percentile(draws, [5, 95])
+    return float(low), float(high)
+
+
+def _uncertainty(records: list[dict]) -> list[str]:
+    setups = sorted({run["setup"] for run in records})
+    invalid_tasks = {run["task"] for run in records if run["outcome"] == "invalid"}
+    header = ["Setup", "ROAS error, 90% interval", "Coverage, 90% interval", "ROAS error, tasks valid in every setup"]
+    lines = [
+        "## How much the figures could move",
+        "",
+        "Tasks are resampled with replacement (10,000 draws, fixed seed). Omitted-variable traps are left out, and so is any interval for them: there are only three.",
+        "",
+        _row(header),
+        _row(["---"] * len(header)),
+    ]
+    for setup in setups:
+        runs = [run for run in records if run["setup"] == setup]
+        common = summarize([run for run in runs if run["task"] not in invalid_tasks])
+        cells = [_text(setup)]
+        for field, statistic in (("relative_error", "median"), ("covered", "mean")):
+            interval = task_interval(runs, field, statistic)
+            cells.append("n/a" if interval is None else f"{interval[0]:.2f} to {interval[1]:.2f}")
+        cells.append(_cell("roas_error", "median", common["roas_error"]))
+        lines.append(_row(cells))
+    return lines + [""]
 
 
 def _folders(path: Path) -> list[Path]:
@@ -308,6 +350,7 @@ def _report(records: list[dict]) -> str:
         "",
     ]
     lines += _section("All tasks", records)
+    lines += _uncertainty(records)
     for family in sorted({run["family"] for run in records}):
         lines += _section(f"Family: {family}", [r for r in records if r["family"] == family])
     lines += ["## Invalid runs", ""]

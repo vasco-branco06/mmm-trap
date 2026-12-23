@@ -16,16 +16,32 @@ ROAS error and coverage here exclude the omitted-variable traps, which [results.
 
 Stated 90% intervals contained the true ROAS in 41% to 59% of channels outside the omitted-variable traps, and in 30% to 40% inside them. In this round the agents' intervals were too narrow or their estimates too biased to be trusted as 90% intervals.
 
+## Against two methods that use no AI
+
+Both answer the same 15 tasks, are scored by the same code and are rebuilt by `make reproduce`. `baseline-breakeven` answers 1.0 for every channel without looking at the data. `baseline-regression` is a linear regression of revenue on the week's spend per channel, plus the demand index and the promotion column when the task has them, with no carry-over and no saturation. We chose them after a rough trial had shown about what they score.
+
+| Method | ROAS error (median) | 90% interval of that figure |
+| --- | --- | --- |
+| baseline-breakeven | 0.554 | 0.50 to 0.62 |
+| baseline-regression | 0.654 | 0.58 to 0.73 |
+| agent, no skill | 0.512 | 0.43 to 0.56 |
+| agent, meridian | 0.532 (n=29) | 0.43 to 0.57 |
+| agent, pymc | 0.400 | 0.34 to 0.54 |
+
+All three agent setups had a lower median error than both. For no skill and meridian the gap to answering 1.0 is small and the intervals overlap. A stronger classical method, with carry-over and saturation, was not tested, so these rows do not show that an agent beats a careful analyst's quick model.
+
+The intervals come from resampling tasks (see [results.md](results.md)). They cover which tasks were drawn, not how much the same agent would differ on a second run.
+
 ## What limits these results
 
-- **The Meridian skills were never opened.** No Meridian skill was invoked in any of the 15 meridian runs, although the prompt asks the agent to use an available skill. The meridian row therefore does not measure the Meridian skills. The PyMC-Marketing modelling skill was invoked in 11 of 15 pymc runs.
+- **No Meridian skill was opened in this round.** None was invoked in any of the 15 meridian runs (the discarded first round did invoke `meridian_model_building`, on t01, t02 and t03), although the prompt asks the agent to use an available skill. The meridian row therefore does not measure the Meridian skills. The PyMC-Marketing modelling skill was invoked in 11 of 15 pymc runs.
 - **The runner still refused many shell commands.** In the 45 recorded runs, 100 of 398 Bash calls were refused (none 26 of 109, meridian 32 of 111, pymc 42 of 178), and 94 of the 100 were multi-line commands. The fix made after the first round did not remove the defect. Agents often worked around it, but it caused the 3 invalid meridian runs, and at least two meridian reports say shell access was denied: in t07 no code ran and no ROAS was computed, and in t01 the agent fell back to a simple regression. Part of the errors above probably comes from the harness; how much was not measured.
 - **The prompt asks for skill use.** The results describe an agent that was told to use its skill, not one that chose to.
 - **A first round was discarded.** The same defect, more frequent then, left 13 of its 45 runs without a valid result, unevenly across setups. It is kept in [archive/harness-v1](archive/harness-v1/NOTE.md) and is not used here.
 - **Synthetic data.** The data follows the generator's assumptions (geometric adstock, saturation, linear effects of demand and promotions), which are close to what these libraries assume.
 - **Isolation.** The agent runs in Claude Code's sandbox, checked with `scripts/probe_isolation.sh`. That is not a hard security boundary.
 - **Not reproducible run for run.** `make reproduce` rebuilds data and scores from the committed outputs. Running the agents again gives different outputs and uses plan quota.
-- **Prior work.** We found no other benchmark of LLM agents on marketing mix modeling. The search was not exhaustive. The problem of endogenous spend follows Heusch (arXiv 2608.21130); no code or data from that work is used.
+- **Prior work** is listed in the [README](../README.md#related-work). We are not the first to score an agent on marketing mix modeling against known truth.
 
 ## After this round
 
@@ -42,6 +58,6 @@ Not verified:
 - The statistics, by an MMM expert.
 - The isolation, by anyone but the builder. `/proc` and `/dev/shm` are not probed, nor is `Read` through a symlink.
 - Interval score and coverage were not recomputed by hand.
+- The related work beyond reading each project's description or abstract.
 - Installation on any other machine or Python version.
-- That no comparable benchmark exists.
 - Whether the new `Read` deny rule for session transcripts stops the agent under test from opening its own very large tool outputs, which Claude Code saves there. Check before a new round.
