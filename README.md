@@ -2,6 +2,25 @@
 
 This project evaluates AI agents doing marketing mix modeling on synthetic data where the true ROAS is known. It compares three setups: no skill, the Google Meridian skills, and a PyMC-Marketing skill. Scoring is done by deterministic code, with no LLM judge.
 
+## The 15 tasks
+
+All tasks have spend that reacts to demand or sales, unless the table says otherwise. A trap is a task where, on top of that, the right answer includes a warning: these channels cannot be separated, or something is missing. The controls look alike but need no warning, so that always saying "cannot tell" or "something is missing" does not win. The family name says which trap a task or control belongs to.
+
+| Family | Traps | Tasks that need no warning |
+| --- | --- | --- |
+| endogeneity (spend reacts to demand and sales) | none: the difficulty is recovering ROAS | t02, t04, t08, t10, t13 |
+| collinear (channels move together) | t01, t07, t11 | t05, t15 (channels vary on their own) |
+| omitted_control (promotions drive spend and sales) | t03, t09, t14 (promotion column hidden) | t06, t12 (promotion column shown) |
+
+## Related work
+
+- [mmm-bench](https://github.com/simba-quokka/mmm-bench) (April 2026) describes an agent that builds models with PyMC-Marketing, Meridian and Decision-packs on synthetic data, with the ROI estimates scored against the truth. It had published no results when we looked (December 2026). It is the closest project we know. This one differs in comparing the same agent with and without a skill, scoring "these channels cannot be separated" as an answer, and publishing its runs.
+- [Heusch, arXiv 2608.21130](https://arxiv.org/abs/2608.21130): a synthetic MMM dataset where spend reacts to sales. The endogeneity problem here follows it; no code or data is taken.
+- [CausalDS](https://arxiv.org/abs/2607.08093) and [CausalVerify](https://arxiv.org/abs/2609.07944): benchmarks of language models on causal analysis, outside MMM.
+- [AD-Bench](https://arxiv.org/abs/2602.14257): a benchmark of agents on advertising analytics, outside MMM.
+
+The search was short, so there is likely more.
+
 ## Exporting the benchmark tasks
 
 There are 15 tasks, `t01` to `t15`. After `make check`, run:
@@ -64,7 +83,7 @@ Session transcripts stay in `~/.claude/projects`, where later runs cannot read t
 make reproduce
 ```
 
-This exports the tasks to `out/` and scores `results/runs` into `results/scores.json` and `results/results.md`. It calls no agent.
+This exports the tasks to `out/`, writes the two no-AI baselines into `results/runs` and scores `results/runs` into `results/scores.json` and `results/results.md`. It calls no agent.
 
 ## Scoring the runs
 
@@ -108,7 +127,7 @@ This creates `.venv` if it is missing, installs the package with its test depend
 
 ## Results
 
-One round of 45 runs is in [results/WRITEUP.md](results/WRITEUP.md), with its limits. It is too small to rank the setups.
+One round of 45 runs is in [results/WRITEUP.md](results/WRITEUP.md), with its limits. It is too small to rank the setups. It also compares them with two methods that use no AI.
 
 ## Status
 

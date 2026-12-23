@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from mmm_trap import runner
+from mmm_trap import baselines, runner
 from mmm_trap.scorer import score
 from mmm_trap.tasks import export
 
@@ -12,6 +12,9 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     export_parser = commands.add_parser("export", help="write the benchmark tasks")
     export_parser.add_argument("--out", type=Path, required=True)
+    baselines_parser = commands.add_parser("baselines", help="answer the tasks with two methods that use no AI")
+    baselines_parser.add_argument("--export", type=Path, required=True)
+    baselines_parser.add_argument("--out", type=Path, required=True)
     score_parser = commands.add_parser("score", help="score agent results against the true answers")
     score_parser.add_argument("--export", type=Path, required=True)
     score_parser.add_argument("--runs", type=Path, required=True)
@@ -26,6 +29,8 @@ def main() -> None:
     arguments = parser.parse_args()
     if arguments.command == "export":
         export(arguments.out)
+    elif arguments.command == "baselines":
+        baselines.write(arguments.export, arguments.out)
     elif arguments.command == "skills":
         runner.fetch_skills(runner.Config.skills_cache)
     elif arguments.command == "run":
