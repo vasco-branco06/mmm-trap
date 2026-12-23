@@ -20,15 +20,24 @@ Stated 90% intervals contained the true ROAS in 41% to 59% of channels outside t
 
 Both answer the same 15 tasks, are scored by the same code and are rebuilt by `make reproduce`. `baseline-breakeven` answers 1.0 for every channel without looking at the data. `baseline-regression` is a linear regression of revenue on the week's spend per channel, plus the demand index and the promotion column when the task has them, with no carry-over and no saturation. We chose them after a rough trial had shown about what they score.
 
-| Method | ROAS error (median) | 90% interval of that figure |
-| --- | --- | --- |
-| baseline-breakeven | 0.554 | 0.50 to 0.62 |
-| baseline-regression | 0.654 | 0.58 to 0.73 |
-| agent, no skill | 0.512 | 0.43 to 0.56 |
-| agent, meridian | 0.532 (n=29) | 0.43 to 0.57 |
-| agent, pymc | 0.400 | 0.34 to 0.54 |
+| Method | Outside the omitted-variable traps | 90% interval of that figure | Tasks valid in every setup | Omitted-variable traps |
+| --- | --- | --- | --- | --- |
+| baseline-breakeven | 0.554 | 0.50 to 0.62 | 0.523 | 0.468 |
+| baseline-regression | 0.654 | 0.58 to 0.73 | 0.682 | 0.562 |
+| agent, no skill | 0.512 | 0.43 to 0.56 | 0.512 | 0.557 |
+| agent, meridian | 0.532 (n=29) | 0.43 to 0.57 | 0.532 | 0.748 |
+| agent, pymc | 0.400 | 0.34 to 0.54 | 0.411 | 0.741 |
 
-All three agent setups had a lower median error than both. For no skill and meridian the gap to answering 1.0 is small and the intervals overlap. A stronger classical method, with carry-over and saturation, was not tested, so these rows do not show that an agent beats a careful analyst's quick model.
+All figures are median ROAS error; lower is better.
+
+**The agents are not clearly better than answering 1.0 for everything.**
+
+- On the omitted-variable traps, answering 1.0 had a lower error than all three agent setups, and the regression had a lower one than meridian and pymc.
+- On the tasks that every setup answered, meridian (0.532) did worse than answering 1.0 (0.523).
+- Outside the traps, the intervals of all three agent setups overlap that of answering 1.0.
+- Against the regression the agents do better outside the traps. A stronger classical method, with carry-over and saturation, was not tested.
+
+Answering 1.0 gets a ranking and a coverage of zero by construction: equal numbers rank nothing and its intervals have no width. Error is the only figure where it says anything.
 
 The intervals come from resampling tasks (see [results.md](results.md)). They cover which tasks were drawn, not how much the same agent would differ on a second run.
 
@@ -41,7 +50,7 @@ The intervals come from resampling tasks (see [results.md](results.md)). They co
 - **Synthetic data.** The data follows the generator's assumptions (geometric adstock, saturation, linear effects of demand and promotions), which are close to what these libraries assume.
 - **Isolation.** The agent runs in Claude Code's sandbox, checked with `scripts/probe_isolation.sh`. That is not a hard security boundary.
 - **Not reproducible run for run.** `make reproduce` rebuilds data and scores from the committed outputs. Running the agents again gives different outputs and uses plan quota.
-- **Prior work** is listed in the [README](../README.md#related-work). We are not the first to score an agent on marketing mix modeling against known truth.
+- **Prior work** is listed in the [README](../README.md#related-work). At least one earlier project describes scoring an AI agent on marketing mix modeling against known truth, so we do not claim to be the first.
 
 ## After this round
 
@@ -49,7 +58,7 @@ The cause of at least part of the refusals was found: the runner set `blockReads
 
 ## Verified and not verified
 
-Verified by an agent that built none of the code, from a fresh clone: the tests, `make reproduce` with no change to the committed results, the summary table against results.md, and the ROAS error, ranking and group match of three runs recomputed by hand.
+Verified by an agent that built none of the code, from a fresh clone: the baseline code, the resampled intervals and the figures in the comparison above; and, for the first round, the tests, `make reproduce` with no change to the committed results, the summary table against results.md, and the ROAS error, ranking and group match of three runs recomputed by hand.
 
 Checked by the builder only: both library environments and the skills install from an empty home on one machine (WSL2, Python 3.12.3); the skills' licences at the pinned commits are Apache-2.0 (Meridian) and MIT (PyMC); the isolation probe.
 
